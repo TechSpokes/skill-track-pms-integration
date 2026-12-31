@@ -24,6 +24,8 @@ Make the repository public before the first tag. GitHub signs the origin of file
 
 A maintainer reviews the draft and publishes it on GitHub. Publication starts the public installation test.
 
+Immutable releases are turned on, so GitHub locks the tag and the files at publication. Check the notes, the three ZIP files and `SHA256SUMS` while the release is still a draft.
+
 Never move or reuse a published tag. Correct a release with a new version.
 
 Marketplace users receive the new version as soon as it reaches `main`, before the release is published. Merge a version change only when it is ready for users, and tag it right away.
