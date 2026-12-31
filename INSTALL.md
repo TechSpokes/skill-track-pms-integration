@@ -2,7 +2,7 @@
 
 Choose the plugin if your tool supports it. It contains the skill and connects Track's public documentation server for reading. The skill alone contains only text.
 
-Download files from the [latest release](https://github.com/TechSpokes/skill-track-pms-integration/releases/latest). Do not use `Source code (zip)`; it is the whole repository.
+For the ZIP files, use the [latest release](https://github.com/TechSpokes/skill-track-pms-integration/releases/latest). Do not use `Source code (zip)`; it is the whole repository.
 
 ## Claude app
 
@@ -15,13 +15,14 @@ A plugin on your Claude account also appears in Claude Code at the next start.
 
 ## Claude Code
 
-To try the plugin in one session, unpack the ZIP and give the folder's path:
+Install the plugin:
 
 ```bash
-claude --plugin-dir "<PATH_TO>/track-pms-integration-claude-plugin"
+claude plugin marketplace add TechSpokes/skill-track-pms-integration
+claude plugin install track-pms-integration@techspokes-track-pms
 ```
 
-To install the skill alone for all your projects:
+Or install the skill alone for all your projects:
 
 ```bash
 gh skill install TechSpokes/skill-track-pms-integration track-pms-integration --agent claude-code --scope user
@@ -29,18 +30,17 @@ gh skill install TechSpokes/skill-track-pms-integration track-pms-integration --
 
 ## Codex
 
-To install the skill alone for all your projects:
+Install the plugin:
+
+```bash
+codex plugin marketplace add TechSpokes/skill-track-pms-integration
+codex plugin add track-pms-integration@techspokes-track-pms
+```
+
+Or install the skill alone for all your projects:
 
 ```bash
 gh skill install TechSpokes/skill-track-pms-integration track-pms-integration --agent codex --scope user
-```
-
-Codex installs plugins from a marketplace. If your team has one, unpack `track-pms-integration-codex-plugin-vX.Y.Z.zip` into it and add an entry. Without one, install the skill and add the server to `config.toml`:
-
-```toml
-[mcp_servers.trackhs]
-url = "https://developer.trackhs.com/mcp"
-disabled_tools = ["execute-request"]
 ```
 
 ## Other tools
@@ -71,18 +71,32 @@ This proves where the file comes from. It is not a security review.
 
 ## Update
 
-For a plugin, download the new release and replace the old plugin. For a skill installed with GitHub CLI, check first:
+Plugin in Claude Code, followed by a restart:
+
+```bash
+claude plugin marketplace update techspokes-track-pms
+claude plugin update track-pms-integration@techspokes-track-pms
+```
+
+Plugin in Codex:
+
+```bash
+codex plugin marketplace upgrade techspokes-track-pms
+codex plugin add track-pms-integration@techspokes-track-pms
+```
+
+In the Claude app, upload the ZIP of the new release.
+
+For a skill installed with GitHub CLI, check first:
 
 ```bash
 gh skill update track-pms-integration --dry-run
 ```
 
-If the source is right and you have no local changes to keep, apply it:
-
-```bash
-gh skill update track-pms-integration
-```
+If the source is right and you have no local changes to keep, run the same command without `--dry-run`.
 
 ## Remove
 
-Remove a plugin in your tool's plugin settings. For the skill alone, delete only its `track-pms-integration` folder. If you added the server yourself, remove its entry from your tool's settings.
+In Claude Code, run `claude plugin uninstall track-pms-integration@techspokes-track-pms`. In Codex, run `codex plugin remove track-pms-integration@techspokes-track-pms`. In the Claude app, use the plugin settings.
+
+For the skill alone, delete only its `track-pms-integration` folder. If you added the server yourself, remove its entry from your tool's settings.

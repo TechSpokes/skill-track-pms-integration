@@ -17,21 +17,21 @@ This skill teaches your AI tool to check for such cases before it writes or revi
 
 ## Install
 
-Download the file for your tool from [Releases](https://github.com/TechSpokes/skill-track-pms-integration/releases/latest):
-
-| Your tool | File |
-| --- | --- |
-| Claude app or Claude Code | `track-pms-integration-claude-plugin-vX.Y.Z.zip` |
-| Codex, with plugins | `track-pms-integration-codex-plugin-vX.Y.Z.zip` |
-| Any tool that reads skills | `track-pms-integration-vX.Y.Z.zip` |
-
-With a recent GitHub CLI you can install the skill alone, for example in Claude Code:
+In Claude Code:
 
 ```bash
-gh skill install TechSpokes/skill-track-pms-integration track-pms-integration --agent claude-code --scope user
+claude plugin marketplace add TechSpokes/skill-track-pms-integration
+claude plugin install track-pms-integration@techspokes-track-pms
 ```
 
-[INSTALL.md](INSTALL.md) has the steps for each tool, updates and removal.
+In Codex:
+
+```bash
+codex plugin marketplace add TechSpokes/skill-track-pms-integration
+codex plugin add track-pms-integration@techspokes-track-pms
+```
+
+For the Claude app, or for a tool that reads skills but not plugins, follow [INSTALL.md](INSTALL.md). It also covers updates and removal.
 
 Then ask for something real:
 

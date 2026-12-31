@@ -11,9 +11,10 @@
 
 1. Set the version in `package.json` and both `packaging/*/.*-plugin/plugin.json` files.
 2. Add a `## [vX.Y.Z]` section to `CHANGELOG.md` and the file `docs/releases/vX.Y.Z.md`.
-3. Update the check dates in the skill if the facts were checked again.
-4. Run `npm run release:preflight -- vX.Y.Z`, then merge through a pull request.
-5. Push the tag `vX.Y.Z` from `main`.
+3. Run `npm run marketplace:sync`.
+4. Update the check dates in the skill if the facts were checked again.
+5. Run `npm run release:preflight -- vX.Y.Z`, then merge through a pull request.
+6. Push the tag `vX.Y.Z` from `main`.
 
 The tag starts the draft workflow. It builds the ZIP files and `SHA256SUMS`, tests the installation, records the origin of the files and creates a draft release.
 
@@ -22,6 +23,8 @@ The tag starts the draft workflow. It builds the ZIP files and `SHA256SUMS`, tes
 A maintainer reviews the draft and publishes it on GitHub. Publication starts the public installation test.
 
 Never move or reuse a published tag. Correct a release with a new version.
+
+Marketplace users receive the new version as soon as it reaches `main`, before the release is published. Merge a version change only when it is ready for users, and tag it right away.
 
 ## Repository settings
 

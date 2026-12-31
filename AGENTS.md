@@ -50,7 +50,7 @@ npm run package -- vX.Y.Z
 npm run release:verify-assets -- vX.Y.Z
 ```
 
-When the plugins change, also run `claude plugin validate --strict` on the staged Claude plugin.
+When the plugins change, run `npm run marketplace:sync` first, and also run `claude plugin validate --strict` on the staged Claude plugin.
 
 ## Change Boundaries
 
