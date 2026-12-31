@@ -43,6 +43,14 @@ Or install the skill alone for all your projects:
 gh skill install TechSpokes/skill-track-pms-integration track-pms-integration --agent codex --scope user
 ```
 
+## ChatGPT workspace
+
+1. Download `track-pms-integration-codex-plugin-vX.Y.Z.zip`.
+2. An administrator opens the Admin console, selects the workspace and opens Plugins.
+3. Select Add, then Upload plugin, and choose the ZIP file.
+
+Whether you can upload depends on your workspace and role. We have not tested the plugin in ChatGPT, so check there that `execute-request` is turned off before anyone uses a key. See [OpenAI's plugin help](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+
 ## Other tools
 
 Unpack `track-pms-integration-vX.Y.Z.zip` into the skills folder of your tool. The result must be `track-pms-integration/SKILL.md` with `references/` beside it.
@@ -85,7 +93,7 @@ codex plugin marketplace upgrade techspokes-track-pms
 codex plugin add track-pms-integration@techspokes-track-pms
 ```
 
-In the Claude app, upload the ZIP of the new release.
+In the Claude app or a ChatGPT workspace, upload the ZIP of the new release.
 
 For a skill installed with GitHub CLI, check first:
 

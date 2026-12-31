@@ -7,7 +7,7 @@ The last column of the overview shows whether Track has a guide for the pattern.
 | Application | Key | Track guide |
 | --- | --- | --- |
 | Booking website or engine | Channel | Yes |
-| Channel or distribution sync | Channel | Partly |
+| Channel website, small OTA or distribution sync | One Channel key per manager | Partly |
 | Pricing tool | Channel to read, Server to write | Yes |
 | Guest messaging | Server | Yes |
 | Reviews on a website | Channel or Server | Yes |
@@ -29,9 +29,30 @@ The last column of the overview shows whether Track has a guide for the pattern.
 
 Read [booking.md](booking.md) and [sync.md](sync.md) first.
 
-## Channel or distribution sync
+## Channel website, small OTA or distribution sync
 
-Follow the same path for a whole portfolio. Use the delta for units and unit types, and read reservations every few minutes. A property manager can sell by unit type, so support `unitTypeId`.
+A channel website offers homes from one or more property managers and sends each booking to the right one. Follow the booking path above for each manager. Use the delta for units and unit types, and read reservations every few minutes. A manager can sell by unit type, so support `unitTypeId`.
+
+### Connect several managers
+
+Each manager has their own Track account, address and Channel key. The points below are design advice, not Track rules.
+
+1. Store the account with every record. IDs differ between accounts, so `unitId` alone does not identify a home.
+2. Check the channel settings in each account, because they decide what the key can see. [keys.md](keys.md) lists them.
+3. Map amenities, unit types, nodes and custom fields to your own list. Show unknown values to a person instead of dropping them.
+4. Sync each account separately. If one account fails, keep its last good data and leave the others running.
+5. Quote and book in the account that owns the home, and store the account with the reservation ID.
+6. Follow changes and cancellations in each account.
+
+### Agree with each manager
+
+- who charges the guest, and who pays taxes, fees and refunds
+- how the commission is calculated and paid
+- which cancellation and guarantee policy applies
+- who answers the guest before and during the stay
+- what happens to listings and guest data when the manager leaves
+
+Never show one manager's reservations, guests or reports to another. Read [booking.md](booking.md), [sync.md](sync.md) and [privacy.md](privacy.md) first.
 
 ## Pricing tool
 
