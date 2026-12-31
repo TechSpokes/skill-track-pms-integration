@@ -37,7 +37,7 @@
       "hooks": {
         "PreToolUse": [
           {
-            "matcher": "mcp__plugin_track-pms-integration_trackhs__execute-request",
+            "matcher": "^mcp__(plugin_track-pms-integration_)?trackhs__execute-request$",
             "hooks": [
               {
                 "type": "command",

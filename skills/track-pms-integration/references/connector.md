@@ -13,11 +13,12 @@ Look for Track tools before you add anything. The name shows where they come fro
 | Tool name contains | Source |
 | --- | --- |
 | `plugin_track-pms-integration_trackhs` | This skill's Claude plugin |
+| `trackhs` | The plugin through a Claude account, or added with the commands below |
 | another server name | Added by the developer |
 
 The Claude and Codex plugins of this skill include the server for reading and block `execute-request`, so skip the next two sections. The Claude chat app is an exception: it ignores the block. There, the developer should connect the server on the plugin's Connectors tab and turn off `execute-request` in its tool settings.
 
-If the developer had already added the same address, Claude Code keeps that entry and the plugin's block does not cover it. Block the tool as shown below.
+If the developer had already added the same address, Claude Code keeps that entry. The plugin's block covers it only if the server is named `trackhs`; otherwise, block the tool as shown below.
 
 A skill installed without the plugin does not include the server.
 

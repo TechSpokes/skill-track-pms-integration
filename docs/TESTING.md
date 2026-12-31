@@ -25,4 +25,8 @@ Test the block after a change in `packaging/` and after larger updates of Claude
 
 Both were tested as a packaged plugin and as a marketplace installation from a local clone. An update to a newer version also worked in both tools.
 
-The tests used simulated model replies. The plugins were not tested in the Claude app or the ChatGPT desktop app.
+The tests used simulated model replies. The Claude test covered both tool names: the plugin's own and `mcp__trackhs__execute-request`.
+
+On 2026-12-31 the plugin was also uploaded to a Claude account and used in a cloud session. The skill loaded, its references opened and the documentation tools worked. The tools had the name `mcp__trackhs__<tool>`. `execute-request` was not offered there, but the block itself was not triggered.
+
+The plugins were not tested in a plain Claude chat, in ChatGPT or in the ChatGPT desktop app.

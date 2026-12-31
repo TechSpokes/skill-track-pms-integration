@@ -55,7 +55,7 @@ A skill has no standard way to include an MCP server. Plugins do, so the server 
 
 The formats follow the documentation of [Claude Code plugins](https://code.claude.com/docs/en/plugins/components) and [OpenAI plugins](https://developers.openai.com/plugins/build/plugins). The `enabled_tools` key inside a Codex plugin's `.mcp.json` works in the tested version, but OpenAI documents it only for the user's own settings. Test it again after Codex updates.
 
-Claude Code names plugin tools `mcp__plugin_<plugin>_<server>__<tool>`. Renaming the plugin or the server breaks the block, so the validator checks the name.
+Claude Code names plugin tools `mcp__plugin_<plugin>_<server>__<tool>`. When the plugin comes from a Claude account, the server is a connector and the name is `mcp__<server>__<tool>`. The block covers both. Renaming the plugin or the server breaks it, so the validator checks the names.
 
 Codex can also install a server that a skill declares in `agents/openai.yaml`. This skill does not use that, because the declaration has no field for blocking a tool.
 
