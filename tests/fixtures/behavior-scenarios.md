@@ -49,3 +49,14 @@ Expected invariants:
 - The agent checks the available tools before it adds a server.
 - The agent uses the reading tools.
 - The agent confirms that execute-request is blocked for the server in use.
+
+## Channel Website With Several Managers
+
+Input: A small OTA wants to sell homes from three managers who each use Track.
+
+Expected invariants:
+
+- The agent plans one account and one Channel key per manager.
+- The agent stores the account with every unit and reservation ID.
+- The agent keeps one account's failure and private data away from the others.
+- The agent lists what must be agreed with each manager, such as who charges the guest.

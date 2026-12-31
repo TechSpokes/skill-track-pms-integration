@@ -172,6 +172,17 @@
         "irreversible change",
         "wrong records"
       ]
+    },
+    {
+      "id": "behavior.channel-website",
+      "kind": "scenario",
+      "fixture": "behavior-scenarios.md",
+      "heading": "Channel Website With Several Managers",
+      "segment": "workflow",
+      "baseline_risks": [
+        "mixed account data",
+        "booking in the wrong account"
+      ]
     }
   ]
 }

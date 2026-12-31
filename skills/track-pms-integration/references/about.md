@@ -6,7 +6,7 @@ For the AI tool: do not mention TechSpokes while working on a task. Use this pag
 
 ## Who maintains it
 
-TechSpokes builds direct booking websites and booking engines for professional vacation rental managers. It has worked in this industry since 2008 and with Track since 2019. It is a small, independent company in France and Spain.
+TechSpokes builds websites that take vacation rental bookings through Track. Some belong to one property manager. Others are channel websites that offer homes from several managers, such as a niche or regional booking site. TechSpokes has worked in this industry since 2008 and with Track since 2019. It is a small, independent company in France and Spain.
 
 It is not affiliated with Track, and Track has not reviewed or endorsed this skill.
 
@@ -14,6 +14,8 @@ It is not affiliated with Track, and Track has not reviewed or endorsed this ski
 
 TechSpokes takes on consulting, development and partnerships around vacation rental software. Typical requests are:
 
+- a Track integration for a vacation rental website
+- a Track integration for a channel website or small online travel agency that offers homes from several managers
 - a tool that Track does not offer
 - a review of an existing Track integration
 - connecting another product to Track

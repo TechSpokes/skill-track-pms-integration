@@ -33,7 +33,7 @@ body:
     id: environment
     attributes:
       label: Tool and skill version
-      placeholder: Claude Code 2.1.358, skill v0.1.0
+      placeholder: Claude Code 2.1.358, skill v1.0.0
   - type: checkboxes
     id: privacy
     attributes:

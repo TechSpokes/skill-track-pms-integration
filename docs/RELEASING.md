@@ -18,6 +18,8 @@
 
 The tag starts the draft workflow. It builds the ZIP files and `SHA256SUMS`, tests the installation, records the origin of the files and creates a draft release.
 
+Make the repository public before the first tag. GitHub signs the origin of files from private repositories only on Enterprise plans, so the workflow can fail earlier.
+
 ## Publish
 
 A maintainer reviews the draft and publishes it on GitHub. Publication starts the public installation test.
