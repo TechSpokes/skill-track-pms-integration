@@ -1,0 +1,39 @@
+{
+  "name": "track-pms-integration",
+  "version": "0.1.0",
+  "description": "Understand, use and build applications on the Track PMS (TrackHS) API: keys, bookings, sync, owners, operations, accounting, reviews of existing integrations and recent API changes.",
+  "author": {
+    "name": "TechSpokes",
+    "url": "https://www.techspokes.com"
+  },
+  "homepage": "https://github.com/TechSpokes/skill-track-pms-integration",
+  "repository": "https://github.com/TechSpokes/skill-track-pms-integration",
+  "license": "MIT",
+  "keywords": [
+    "agent-skill",
+    "codex-plugin",
+    "track-pms",
+    "trackhs",
+    "vacation-rental",
+    "api-integration"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./packaging/codex-plugin/.mcp.json",
+  "interface": {
+    "displayName": "Track PMS Integration",
+    "shortDescription": "Build, review and troubleshoot Track API integrations",
+    "longDescription": "Helps developers choose Track API calls and keys, build and review bookings and data sync, change data safely, explain errors and check recent API changes. Connects Track's public documentation server for reading. Independent guide, not made or endorsed by Track.",
+    "developerName": "TechSpokes",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/TechSpokes/skill-track-pms-integration",
+    "defaultPrompt": [
+      "Review our Track booking code and list what can fail without an error.",
+      "Which Track calls and which key do I need for an owner report?"
+    ],
+    "brandColor": "#2563EB"
+  }
+}

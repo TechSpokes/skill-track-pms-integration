@@ -1,0 +1,20 @@
+{
+  "name": "techspokes-track",
+  "interface": {
+    "displayName": "TechSpokes for Track PMS"
+  },
+  "plugins": [
+    {
+      "name": "track-pms-integration",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

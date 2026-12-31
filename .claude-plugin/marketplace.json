@@ -1,0 +1,52 @@
+{
+  "name": "techspokes-track",
+  "owner": {
+    "name": "TechSpokes",
+    "email": "contact@techspokes.com"
+  },
+  "description": "Tools for developers who work with the Track PMS API. Independent, not made or endorsed by Track.",
+  "plugins": [
+    {
+      "name": "track-pms-integration",
+      "displayName": "Track PMS Integration",
+      "version": "0.1.0",
+      "description": "Understand, use and build applications on the Track PMS (TrackHS) API: keys, bookings, sync, owners, operations, accounting, reviews of existing integrations and recent API changes.",
+      "author": {
+        "name": "TechSpokes",
+        "url": "https://www.techspokes.com"
+      },
+      "homepage": "https://github.com/TechSpokes/skill-track-pms-integration",
+      "repository": "https://github.com/TechSpokes/skill-track-pms-integration",
+      "license": "MIT",
+      "keywords": [
+        "agent-skill",
+        "claude-plugin",
+        "track-pms",
+        "trackhs",
+        "vacation-rental",
+        "api-integration"
+      ],
+      "source": "./",
+      "category": "development",
+      "mcpServers": {
+        "trackhs": {
+          "type": "http",
+          "url": "https://developer.trackhs.com/mcp"
+        }
+      },
+      "hooks": {
+        "PreToolUse": [
+          {
+            "matcher": "mcp__plugin_track-pms-integration_trackhs__execute-request",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Blocked by the track-pms-integration plugin. execute-request sends the request and its key through the documentation server. Follow references/live-calls.md in the skill for live calls.\"}}'"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
