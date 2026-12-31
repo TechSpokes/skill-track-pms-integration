@@ -17,6 +17,11 @@ const MAX_UINT16 = 0xffff;
 const MAX_UINT32 = 0xffffffff;
 const CRC32_TABLE = createCrc32Table();
 
+// The writer and the reader share crc32, so only an outside reference value can reveal a mistake in it.
+if (crc32(Buffer.from("123456789")) !== 0xcbf43926) {
+  throw new Error("crc32 does not match the standard check value.");
+}
+
 /** Create a deterministic ZIP that stores sorted regular files without compression.
  * @param {Array<{name: string, data: Buffer}>} entries Slash-separated archive names and bytes.
  * @param {string} destination Absolute or relative ZIP destination.
@@ -236,7 +241,7 @@ function createCrc32Table() {
   return Array.from({ length: 256 }, (_, value) => {
     let entry = value;
     for (let bit = 0; bit < 8; bit += 1) {
-      entry = (entry & 1) === 1 ? 0xedb88320 ^ (entry >>> 8) : entry >>> 1;
+      entry = (entry & 1) === 1 ? 0xedb88320 ^ (entry >>> 1) : entry >>> 1;
     }
     return entry >>> 0;
   });
