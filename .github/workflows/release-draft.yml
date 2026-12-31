@@ -154,3 +154,14 @@ jobs:
         run: |
           set -euo pipefail
           gh release upload "${TAG_NAME}" dist/assets/*.zip dist/assets/SHA256SUMS --clobber
+
+      - name: Download the draft files and compare them
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ steps.meta.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release download "${TAG_NAME}" --pattern '*' --dir "${RUNNER_TEMP}/draft-files"
+          diff -r dist/assets "${RUNNER_TEMP}/draft-files"
+          (cd "${RUNNER_TEMP}/draft-files" && sha256sum --strict --check SHA256SUMS)
