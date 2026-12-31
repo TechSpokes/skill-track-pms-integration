@@ -15,7 +15,7 @@ The skill asks for confirmation before anything about the project goes outside. 
 
 ### A key passes through the documentation server
 
-`execute-request` sends the request and its key through Track's documentation server. The key also becomes part of the conversation if the agent writes it into the request. The skill explains how to store a sandbox key in the connection settings instead. That header then goes to the server with every request. The plugins do not block it, because developers use it on sandboxes. The skill tells the agent to explain this, ask before each request and recommend a direct call for live accounts. The host's permission settings are the only technical limit.
+`execute-request` sends the request and its key through Track's documentation server. The key also becomes part of the conversation if the agent writes it into the request. The skill explains how to store a sandbox key in the connection settings instead. That header then goes to the server with every request. The plugins do not block it, because developers use it on sandboxes. The skill tells the agent to explain this, recommend that the tool asks every time, ask before each request and use a direct call for live accounts. The host's permission settings are the only technical limit.
 
 ### Search words reveal a project
 

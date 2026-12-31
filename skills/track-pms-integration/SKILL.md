@@ -44,6 +44,7 @@ When sources disagree, say so, name both and propose a test. Never fill a gap wi
 | Start a new application | [build-paths.md](references/build-paths.md) |
 | Look something up | [sources.md](references/sources.md) |
 | Set up Track's documentation connector | [connector.md](references/connector.md) |
+| Set up sandbox access in Claude or Codex | [test-environment.md](references/test-environment.md) |
 | Recent changes and corrections | [changes.md](references/changes.md) |
 | Keys, 401 and 403 | [keys.md](references/keys.md) |
 | How records connect | [data-model.md](references/data-model.md) |

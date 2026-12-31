@@ -4,6 +4,12 @@
 
 No unreleased changes.
 
+## [v1.0.2]
+
+- Add a setup guide for sandbox access through Track's documentation server in the Claude app, Codex and Claude Code, with one connection per key.
+- Recommend that `execute-request` asks for approval every time.
+- Record that the setup in the Claude app was tested with Track's public sandbox, and that the server refused the address of a live account.
+
 ## [v1.0.1]
 
 - Correct how `execute-request` receives the key. It can be stored in the connection settings and does not have to be written into the request.
