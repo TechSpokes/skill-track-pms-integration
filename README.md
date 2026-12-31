@@ -61,7 +61,7 @@ Ask for something real:
 
 The two plugins also connect your tool to Track's public documentation server, `https://developer.trackhs.com/mcp`. Your AI tool can then read the current guides and API definitions. This needs no key.
 
-That server has one tool, `execute-request`, that sends real API requests together with your key. The plugins block it in Claude Code and Codex. The Claude chat app does not support this block, and we have not tested it in ChatGPT. Turn the tool off there yourself.
+Most of its tools only read documentation. One, `execute-request`, sends real API requests together with your key, which then becomes part of the conversation and passes through that server. It is handy for a sandbox. The plugins neither block nor approve it: your own tool settings decide. The skill tells the AI to ask you before each request and recommends a safer way for live accounts.
 
 The skill alone does not connect to anything.
 

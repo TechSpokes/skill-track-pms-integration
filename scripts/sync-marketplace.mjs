@@ -1,7 +1,7 @@
 /* global process */
 /**
  * Writes the root marketplace files from the plugin files in packaging/, or checks them with --check.
- * @why Marketplaces read the repository root, while release ZIPs are built from packaging/. One source keeps the block on execute-request identical.
+ * @why Marketplaces read the repository root, while release ZIPs are built from packaging/. One source keeps both identical.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -22,8 +22,7 @@ const files = {
       ...claude,
       source: "./",
       category: "development",
-      mcpServers: read("packaging/claude-plugin/.mcp.json").mcpServers,
-      hooks: read("packaging/claude-plugin/hooks/hooks.json").hooks
+      mcpServers: read("packaging/claude-plugin/.mcp.json").mcpServers
     }]
   },
   ".agents/plugins/marketplace.json": {

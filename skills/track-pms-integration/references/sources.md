@@ -30,7 +30,7 @@ Know the limits:
 
 ## Documentation connector
 
-The connector is the quickest way to read the current guides and definitions. [connector.md](connector.md) covers setup, choosing a tool and blocking live calls.
+The connector is the quickest way to read the current guides and definitions. [connector.md](connector.md) covers setup, choosing a tool and live calls.
 
 ## API definitions
 

@@ -9,7 +9,7 @@ For the ZIP files, use the [latest release](https://github.com/TechSpokes/skill-
 1. Download `track-pms-integration-claude-plugin-vX.Y.Z.zip`.
 2. In Customize, open Plugins, choose Add, then Upload plugin.
 3. To use the documentation server in chat, connect it on the plugin's Connectors tab.
-4. Turn off its `execute-request` tool. Chat ignores the block that the plugin contains.
+4. In the connector's tool settings, choose whether `execute-request` may run, must ask or is blocked. It sends real API requests.
 
 A plugin on your Claude account also appears in Claude Code at the next start.
 
@@ -49,7 +49,7 @@ gh skill install TechSpokes/skill-track-pms-integration track-pms-integration --
 2. An administrator opens the Admin console, selects the workspace and opens Plugins.
 3. Select Add, then Upload plugin, and choose the ZIP file.
 
-Whether you can upload depends on your workspace and role. We have not tested the plugin in ChatGPT, so check there that `execute-request` is turned off before anyone uses a key. See [OpenAI's plugin help](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+Whether you can upload depends on your workspace and role. We have not tested the plugin in ChatGPT. See [OpenAI's plugin help](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
 ## Other tools
 
@@ -66,8 +66,6 @@ The commands need a version of GitHub CLI that has `gh skill`. Check it with `gh
 ## Verify
 
 Ask your tool: "Which version of the track-pms-integration skill is installed, where is it, and which Track tools can you see?"
-
-With a plugin in Claude Code or Codex, a call to `execute-request` must be refused.
 
 To check a download, compare it with `SHA256SUMS` from the same release. To check that it was built by this repository:
 
