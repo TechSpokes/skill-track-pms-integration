@@ -452,10 +452,14 @@ function validateDeliveryContract() {
     }
   }
 
-  for (const expected of ["id-token: write", "attestations: write", "actions/attest@v4", "subject-path: dist/assets/*.zip", "dist/assets/SHA256SUMS --clobber"]) {
+  for (const expected of ["id-token: write", "attestations: write", "subject-path: dist/assets/*.zip", "dist/assets/SHA256SUMS --clobber"]) {
     if (!releaseWorkflow.includes(expected)) {
       fail(`Generated release workflow is missing provenance contract: ${expected}.`);
     }
+  }
+
+  if (!/^\s*uses:\s+actions\/attest@[a-f0-9]{40}(?:[ \t]+#[^\r\n]*)?[ \t]*$/m.test(releaseWorkflow)) {
+    fail("Generated release workflow must pin actions/attest to a full commit SHA.");
   }
 
   for (const expected of ["concurrency:", "release:state -- guard", "release:verify-assets", "Install the exact unpublished tag", "refusing to overwrite it"]) {
