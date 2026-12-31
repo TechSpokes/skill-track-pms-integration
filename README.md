@@ -21,14 +21,14 @@ In Claude Code:
 
 ```bash
 claude plugin marketplace add TechSpokes/skill-track-pms-integration
-claude plugin install track-pms-integration@techspokes-track
+claude plugin install track-pms-integration@techspokes-track-pms
 ```
 
 In Codex:
 
 ```bash
 codex plugin marketplace add TechSpokes/skill-track-pms-integration
-codex plugin add track-pms-integration@techspokes-track
+codex plugin add track-pms-integration@techspokes-track-pms
 ```
 
 For the Claude app, or for a tool that reads skills but not plugins, follow [INSTALL.md](INSTALL.md). It also covers updates and removal.

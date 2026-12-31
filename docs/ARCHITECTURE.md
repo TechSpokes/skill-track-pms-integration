@@ -61,7 +61,7 @@ Codex can also install a server that a skill declares in `agents/openai.yaml`. T
 
 ## Plugin marketplace
 
-The repository is also a marketplace named `techspokes-track`, so both tools can install and update the plugin by command. The repository root is the plugin, which avoids a second copy of the skill.
+The repository is also a marketplace named `techspokes-track-pms`, so both tools can install and update the plugin by command. The repository root is the plugin, which avoids a second copy of the skill.
 
 Three files at the root are generated from `packaging/`: `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`. Do not edit them by hand. Run `npm run marketplace:sync` after a change in `packaging/`. Validation fails when they differ.
 

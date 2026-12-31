@@ -19,7 +19,7 @@ Install the plugin:
 
 ```bash
 claude plugin marketplace add TechSpokes/skill-track-pms-integration
-claude plugin install track-pms-integration@techspokes-track
+claude plugin install track-pms-integration@techspokes-track-pms
 ```
 
 Or install the skill alone for all your projects:
@@ -34,7 +34,7 @@ Install the plugin:
 
 ```bash
 codex plugin marketplace add TechSpokes/skill-track-pms-integration
-codex plugin add track-pms-integration@techspokes-track
+codex plugin add track-pms-integration@techspokes-track-pms
 ```
 
 Or install the skill alone for all your projects:
@@ -74,15 +74,15 @@ This proves where the file comes from. It is not a security review.
 Plugin in Claude Code, followed by a restart:
 
 ```bash
-claude plugin marketplace update techspokes-track
-claude plugin update track-pms-integration@techspokes-track
+claude plugin marketplace update techspokes-track-pms
+claude plugin update track-pms-integration@techspokes-track-pms
 ```
 
 Plugin in Codex:
 
 ```bash
-codex plugin marketplace upgrade techspokes-track
-codex plugin add track-pms-integration@techspokes-track
+codex plugin marketplace upgrade techspokes-track-pms
+codex plugin add track-pms-integration@techspokes-track-pms
 ```
 
 In the Claude app, upload the ZIP of the new release.
@@ -97,6 +97,6 @@ If the source is right and you have no local changes to keep, run the same comma
 
 ## Remove
 
-In Claude Code, run `claude plugin uninstall track-pms-integration@techspokes-track`. In Codex, run `codex plugin remove track-pms-integration@techspokes-track`. In the Claude app, use the plugin settings.
+In Claude Code, run `claude plugin uninstall track-pms-integration@techspokes-track-pms`. In Codex, run `codex plugin remove track-pms-integration@techspokes-track-pms`. In the Claude app, use the plugin settings.
 
 For the skill alone, delete only its `track-pms-integration` folder. If you added the server yourself, remove its entry from your tool's settings.

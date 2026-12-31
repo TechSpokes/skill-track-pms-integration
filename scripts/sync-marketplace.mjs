@@ -15,7 +15,7 @@ const owner = { name: "TechSpokes", email: "contact@techspokes.com" };
 
 const files = {
   ".claude-plugin/marketplace.json": {
-    name: "techspokes-track",
+    name: "techspokes-track-pms",
     owner,
     description: "Tools for developers who work with the Track PMS API. Independent, not made or endorsed by Track.",
     plugins: [{
@@ -27,7 +27,7 @@ const files = {
     }]
   },
   ".agents/plugins/marketplace.json": {
-    name: "techspokes-track",
+    name: "techspokes-track-pms",
     interface: { displayName: "TechSpokes for Track PMS" },
     plugins: [{
       name: codex.name,
