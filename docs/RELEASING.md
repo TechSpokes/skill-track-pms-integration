@@ -16,7 +16,7 @@
 5. Run `npm run release:preflight -- vX.Y.Z`, then merge through a pull request.
 6. Create an annotated tag `vX.Y.Z` on the merged commit of `main` and push it.
 
-The pushed tag starts the draft workflow. It builds the ZIP files and `SHA256SUMS`, tests the installation, records the origin of the files, creates a draft release and attaches everything. The release becomes immutable when a maintainer publishes it.
+The pushed tag starts the draft workflow. It builds the ZIP files and `SHA256SUMS`, tests the installation, records the origin of the files, creates a draft release and attaches everything. It then downloads the attached files and compares them. The release becomes immutable when a maintainer publishes it.
 
 Make the repository public before the first tag. GitHub signs the origin of files from private repositories only on Enterprise plans, so the workflow can fail earlier.
 
