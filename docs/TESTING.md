@@ -23,4 +23,6 @@ Test the block after a change in `packaging/` and after larger updates of Claude
 | 2026-12-31 | Claude Code 2.1.358 | Blocked; the control call reached the server |
 | 2026-12-31 | Codex 0.180.0 | Tool not available; the control call reached approval |
 
+Both were tested as a packaged plugin and as a marketplace installation from a local clone. An update to a newer version also worked in both tools.
+
 The tests used simulated model replies. The plugins were not tested in the Claude app or the ChatGPT desktop app.

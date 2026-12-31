@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "node scripts/validate-skill.mjs && node scripts/validate-evaluations.mjs",
+    "validate": "node scripts/validate-skill.mjs && node scripts/validate-evaluations.mjs && node scripts/sync-marketplace.mjs --check",
+    "marketplace:sync": "node scripts/sync-marketplace.mjs",
     "package": "node scripts/package-release.mjs",
     "verify:gh-skill": "node scripts/verify-gh-skill-install.mjs",
     "release:preflight": "node scripts/release-preflight.mjs",
