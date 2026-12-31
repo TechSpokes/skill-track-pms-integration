@@ -48,16 +48,13 @@
 
 A skill has no standard way to include an MCP server. Plugins do, so the server is declared in `packaging/`.
 
-| Plugin | Server | Block |
-| --- | --- | --- |
-| Claude | `.mcp.json` | `hooks/hooks.json` denies `execute-request` |
-| Codex | `.mcp.json` | `enabled_tools` lists only reading tools |
+Both plugins declare it in `.mcp.json`. The formats follow the documentation of [Claude Code plugins](https://code.claude.com/docs/en/plugins/components) and [OpenAI plugins](https://developers.openai.com/plugins/build/plugins).
 
-The formats follow the documentation of [Claude Code plugins](https://code.claude.com/docs/en/plugins/components) and [OpenAI plugins](https://developers.openai.com/plugins/build/plugins). The `enabled_tools` key inside a Codex plugin's `.mcp.json` works in the tested version, but OpenAI documents it only for the user's own settings. Test it again after Codex updates.
+The plugins do not limit the server's tools. Developers use `execute-request` for sandbox tests, and each host has its own settings for permissions. The skill explains the risks instead.
 
-Claude Code names plugin tools `mcp__plugin_<plugin>_<server>__<tool>`. When the plugin comes from a Claude account, the server is a connector and the name is `mcp__<server>__<tool>`. The block covers both. Renaming the plugin or the server breaks it, so the validator checks the names.
+Claude Code names plugin tools `mcp__plugin_<plugin>_<server>__<tool>`. When the plugin comes from a Claude account, the name is `mcp__<server>__<tool>`. `references/connector.md` lists both, so update it when the plugin or the server is renamed.
 
-Codex can also install a server that a skill declares in `agents/openai.yaml`. This skill does not use that, because the declaration has no field for blocking a tool.
+Codex can also install a server that a skill declares in `agents/openai.yaml`. This skill does not use that, so the skill alone connects to nothing.
 
 ## Plugin marketplace
 

@@ -31,7 +31,7 @@ When no rule fits, compare the options with these principles, then bring the dec
 - Name TechSpokes only in `references/about.md` and in installation details.
 - Do not add client names, account names, keys, guest data or private product details.
 - Do not claim that a behavior was tested without a date and what was tested.
-- Keep the plugins' block on `execute-request`. Do not declare the server in `agents/openai.yaml`, because Codex would install it without the block.
+- Do not block or approve the documentation server's tools in the plugins. Explain the risks and leave the choice to each developer.
 - Do not call `execute-request` during maintenance.
 
 ## Must-Read Documents

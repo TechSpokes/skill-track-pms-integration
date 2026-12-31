@@ -33,19 +33,6 @@
           "type": "http",
           "url": "https://developer.trackhs.com/mcp"
         }
-      },
-      "hooks": {
-        "PreToolUse": [
-          {
-            "matcher": "^mcp__(plugin_track-pms-integration_)?trackhs__execute-request$",
-            "hooks": [
-              {
-                "type": "command",
-                "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Blocked by the track-pms-integration plugin. execute-request sends the request and its key through the documentation server. Follow references/live-calls.md in the skill for live calls.\"}}'"
-              }
-            ]
-          }
-        ]
       }
     }
   ]

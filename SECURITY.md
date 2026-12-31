@@ -2,7 +2,7 @@
 
 ## Report a problem
 
-Do not open a public issue for exposed keys, guest data, a way around the plugins' block, or a problem in the release process.
+Do not open a public issue for exposed keys, guest data, or a problem in the release process.
 
 Use [private vulnerability reporting](https://github.com/TechSpokes/skill-track-pms-integration/security/advisories/new) or write to [contact@techspokes.com](mailto:contact@techspokes.com). Do not include a working key.
 

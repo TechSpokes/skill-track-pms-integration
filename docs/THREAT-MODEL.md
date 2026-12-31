@@ -15,9 +15,7 @@ The skill asks for confirmation before anything about the project goes outside. 
 
 ### A key passes through the documentation server
 
-`execute-request` sends the request and its key through Track's documentation server. The plugins block the tool in Claude Code and Codex. The skill alone cannot block it, and the Claude chat app ignores the block.
-
-If the developer added the same server before, Claude Code uses that entry. The plugin's block covers it only under the name `trackhs`. `references/connector.md` explains how to block it.
+`execute-request` sends the request and its key through Track's documentation server, and the key becomes part of the conversation. The plugins do not block it, because developers use it on sandboxes. The skill tells the agent to explain this, ask before each request and recommend a direct call for live accounts. The host's permission settings are the only technical limit.
 
 ### Search words reveal a project
 

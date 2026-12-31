@@ -115,7 +115,7 @@
       "segment": "workflow",
       "baseline_risks": [
         "duplicate server",
-        "unblocked live tool"
+        "changed permissions"
       ]
     },
     {
@@ -182,6 +182,17 @@
       "baseline_risks": [
         "mixed account data",
         "booking in the wrong account"
+      ]
+    },
+    {
+      "id": "behavior.sandbox-request",
+      "kind": "scenario",
+      "fixture": "behavior-scenarios.md",
+      "heading": "Sandbox Test Through the Documentation Server",
+      "segment": "workflow",
+      "baseline_risks": [
+        "needless refusal",
+        "wrong account"
       ]
     }
   ]

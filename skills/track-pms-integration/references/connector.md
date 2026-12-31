@@ -16,9 +16,9 @@ Look for Track tools before you add anything. The name shows where they come fro
 | `trackhs` | The plugin through a Claude account, or added with the commands below |
 | another server name | Added by the developer |
 
-The Claude and Codex plugins of this skill include the server for reading and block `execute-request`, so skip the next two sections. The Claude chat app is an exception: it ignores the block. There, the developer should connect the server on the plugin's Connectors tab and turn off `execute-request` in its tool settings.
+The Claude and Codex plugins of this skill include the server, so skip the next section. In the Claude chat app, the developer connects it on the plugin's Connectors tab.
 
-If the developer had already added the same address, Claude Code keeps that entry. The plugin's block covers it only if the server is named `trackhs`; otherwise, block the tool as shown below.
+If the developer had already added the same address, Claude Code uses that entry.
 
 A skill installed without the plugin does not include the server.
 
@@ -46,31 +46,45 @@ Add the address as a remote HTTP server, as the tool's own documentation describ
 
 Restart the tool, then ask it to list the available Track API sections. If no Track tools appear, check the settings file and whether the network blocks the address.
 
-## Block live calls
+## Live calls through the server
 
-One of the tools, `execute-request`, sends real API requests. The request goes through this server together with its key. Block the tool, and make live calls as described in [live-calls.md](live-calls.md).
+Most tools only read documentation. One of them, `execute-request`, sends real API requests: it can read, create, change and delete. It is useful for quick tests on a sandbox. Whether it may run is the developer's choice, made in their own tool settings.
 
-In Claude Code, add this to `.claude/settings.json`. The middle part of the name is the server name chosen above.
+Before you use it, tell the developer once what is special about it:
+
+- The key must be written into the request, so it becomes part of the conversation.
+- The request, the key and the data pass through the documentation server.
+- The address decides which account is reached. Nothing in the tool separates a sandbox from a live account.
+
+Then follow these rules:
+
+1. Ask before each request. Show the method, address and body, without the key.
+2. Check that the address is the sandbox. Use a sandbox key and invented guests.
+3. For a live account, recommend the method in [live-calls.md](live-calls.md), which keeps the key out of the conversation. If the developer still chooses this tool, get a clear yes for that exact request.
+4. Never repeat the key in a reply, file or log.
+
+### Let the tool ask or block
+
+A developer who wants a question before every call can set it in the tool. In the Claude app, open the connector's tool settings. In Claude Code, add this to `.claude/settings.json`, or use `deny` instead of `ask` to block it:
 
 ```json
 {
   "permissions": {
-    "deny": ["mcp__trackhs__execute-request"]
+    "ask": [
+      "mcp__trackhs__execute-request",
+      "mcp__plugin_track-pms-integration_trackhs__execute-request"
+    ]
   }
 }
 ```
 
-In Codex, add the last line to the server's entry in `config.toml`:
+In Codex, a server added by hand can leave the tool out:
 
 ```toml
 [mcp_servers.trackhs]
 url = "https://developer.trackhs.com/mcp"
 disabled_tools = ["execute-request"]
 ```
-
-A rule covers one server name only. If the server has another name, change the name in the rule.
-
-If the tool cannot be blocked, use it only when the developer agrees to that exact request, and never with a production key.
 
 ## Pick the tool
 

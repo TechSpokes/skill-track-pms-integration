@@ -528,36 +528,16 @@ function validateReleaseMarkdownWrapping() {
 }
 
 /**
- * Keeps the documentation server readable and its live request tool blocked in both plugins.
+ * Checks that both plugins declare only Track's documentation server.
  * @returns {void}
- * @why execute-request sends the developer's key through the documentation server, and Claude Code matches the block by exact tool name.
  */
 function validateDocumentationServer() {
   const url = "https://developer.trackhs.com/mcp";
-  const blocked = "execute-request";
   for (const host of ["claude", "codex"]) {
-    const servers = JSON.parse(readText(`packaging/${host}-plugin/.mcp.json`)).mcpServers;
-    const names = Object.keys(servers);
-    if (names.length !== 1 || servers[names[0]].type !== "http" || servers[names[0]].url !== url) {
+    const servers = Object.values(JSON.parse(readText(`packaging/${host}-plugin/.mcp.json`)).mcpServers);
+    if (servers.length !== 1 || servers[0].type !== "http" || servers[0].url !== url) {
       fail(`packaging/${host}-plugin/.mcp.json must declare only ${url}.`);
-      continue;
     }
-    if (host === "codex") {
-      const tools = servers[names[0]].enabled_tools;
-      if (!Array.isArray(tools) || tools.length === 0 || tools.includes(blocked)) {
-        fail(`The Codex plugin must list its reading tools in enabled_tools without ${blocked}.`);
-      }
-      continue;
-    }
-    const plugin = JSON.parse(readText("packaging/claude-plugin/.claude-plugin/plugin.json")).name;
-    const matcher = `^mcp__(plugin_${plugin}_)?${names[0]}__${blocked}$`;
-    const hook = JSON.parse(readText("packaging/claude-plugin/hooks/hooks.json")).hooks.PreToolUse?.find((item) => item.matcher === matcher);
-    if (!hook?.hooks[0]?.command.includes('"permissionDecision":"deny"')) {
-      fail(`The Claude plugin must deny ${matcher}.`);
-    }
-  }
-  if (canonicalSkill && readText(path.join(canonicalSkill.relativeDirectory, "agents", "openai.yaml")).includes("dependencies:")) {
-    fail("agents/openai.yaml must not declare the server, because the declaration cannot block a tool.");
   }
 }
 
