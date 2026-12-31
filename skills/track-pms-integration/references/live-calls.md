@@ -17,34 +17,42 @@ Use this for tests and one-off requests from a developer's computer. An applicat
 - When an AI reads the file, the key becomes part of the conversation, even if nobody pasted it. Let a program read the file instead.
 - A Server key without a role reaches almost everything. Choose it only when the task needs it.
 
-Never open, print or search a file that holds keys. Refer to it by its path.
+Never open, print or search a file or secret store entry that holds keys. Refer to it by its name.
 
 ## Setup with curl
 
-The developer creates one file per account and key type, outside any repository and any synchronized folder. For example, `~/.config/track/sandbox-channel.netrc`:
+Keep the key in the system's secret store, not in a file. The developer stores one entry per account and key type in their own terminal. The entry is one line that names the account's host, so `curl` sends the key only there.
 
-```text
-machine YOUR-ACCOUNT.tracksandbox.io
-login YOUR_KEY
-password YOUR_SECRET
-```
-
-Then only the developer's user account should be able to read it:
+On macOS:
 
 ```bash
-chmod 600 ~/.config/track/sandbox-channel.netrc
+{
+  printf 'Host: '; read -r H; printf 'Key: '; read -r K; printf 'Secret: '; read -rs S; echo
+  security add-generic-password -U -a "$USER" -s track-ACCOUNT-channel -w "machine $H login $K password $S"
+  unset H K S
+}
 ```
 
-A request names the file, not the key:
+On Linux, replace the `security` line with:
+
+```bash
+  printf 'machine %s login %s password %s' "$H" "$K" "$S" | secret-tool store --label='Track ACCOUNT channel' service track-ACCOUNT-channel
+```
+
+A request names the entry, not the key:
 
 ```bash
 curl --silent --show-error \
-  --netrc-file "$HOME/.config/track/sandbox-channel.netrc" \
-  "https://YOUR-ACCOUNT.tracksandbox.io/api/pms/units?size=5" \
+  --netrc-file <(security find-generic-password -s track-ACCOUNT-channel -w) \
+  "https://YOUR-ACCOUNT-ADDRESS/api/pms/units?size=5" \
   | jq '._embedded.units[] | {id, name}'
 ```
 
-`curl` sends the key only to the host named in the file, so a wrong address does not leak it. Do not add `-v` or `--trace`, because they print the key.
+On Linux, use `secret-tool lookup service track-ACCOUNT-channel` inside the parentheses. This needs Bash or Zsh. The Linux commands were tested on 2026-12-31 with a local server and an invented key; the macOS commands were not run.
+
+Never run the reading command on its own, because it prints the key. Do not add `-v` or `--trace` to `curl` for the same reason.
+
+Where no secret store exists, a file with the same line works too. Keep it outside any repository and synchronized folder, and let only the developer's user account read it.
 
 Any HTTP client or script works in the same way, as long as it reads the key itself and never prints it.
 

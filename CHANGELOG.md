@@ -7,8 +7,12 @@ No unreleased changes.
 ## [v1.0.2]
 
 - Add a setup guide for sandbox access through Track's documentation server in the Claude app, Codex and Claude Code, with one connection per key.
+- Read the current sandbox address from Track's documentation instead of relying on a fixed one.
+- Keep keys in the system's secret store or user environment instead of key files, also for direct calls with `curl`.
 - Recommend that `execute-request` asks for approval every time.
+- Warn that an address ending in `tracksandbox.io` can lead to a live account.
 - Record that the setup in the Claude app was tested with Track's public sandbox, and that the server refused the address of a live account.
+- Repair the release preflight, which looked for a file that this repository does not have.
 
 ## [v1.0.1]
 

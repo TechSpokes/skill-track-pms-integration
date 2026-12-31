@@ -8,10 +8,10 @@ Check that your version has the skill commands:
 gh skill --help
 ```
 
-Without a version, `gh skill install` uses the latest published release. It writes the repository, path and version into the installed `SKILL.md`, so that updates know the source. To keep one version, add its tag:
+Without a version, `gh skill install` uses the latest published release. It writes the repository, path and version into the installed `SKILL.md`, so that updates know the source. To keep one version, add its tag in place of `vX.Y.Z`:
 
 ```bash
-gh skill install TechSpokes/skill-track-pms-integration track-pms-integration@v1.0.0 --agent claude-code --scope user
+gh skill install TechSpokes/skill-track-pms-integration track-pms-integration@vX.Y.Z --agent claude-code --scope user
 ```
 
 Preview an update before you apply it:

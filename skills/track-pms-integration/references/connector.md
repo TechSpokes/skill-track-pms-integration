@@ -57,7 +57,7 @@ Before the first call, tell the developer that the request, the key and the data
 Then follow these rules:
 
 1. Ask before each request. Show the method, address and body, without the key.
-2. Check that the address is the sandbox. Use invented guests.
+2. Check that the address is the current sandbox; see [test-environment.md](test-environment.md). Use invented guests.
 3. Do not add an `Authorization` header to the request, because the key would become part of the conversation.
 4. For any other account, use [live-calls.md](live-calls.md), which sends the key straight to Track.
 5. Never repeat the key in a reply, file or log.

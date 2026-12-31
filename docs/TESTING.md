@@ -20,3 +20,11 @@ On 2026-12-31 this worked:
 - A Claude account, by ZIP upload, used in a cloud session. The skill loaded and the reading tools worked. The tools had the name `mcp__trackhs__<tool>`.
 
 The plugins were not tested in a plain Claude chat or in ChatGPT.
+
+## Sandbox connections
+
+On 2026-12-31 the setup in `references/test-environment.md` was tested as follows:
+
+- Claude app: with Track's public sandbox, a Channel key and a Server key, on the maintainer's request.
+- Codex 0.180.0 and Claude Code 2.1.358: on Linux, with a local server, invented keys and `secret-tool`.
+- macOS and Windows: not tested.

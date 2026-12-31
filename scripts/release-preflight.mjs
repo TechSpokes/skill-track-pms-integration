@@ -66,16 +66,12 @@ function validateReleaseIdentity() {
   }
 
   const changelog = fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8");
-  const versionDocument = fs.readFileSync(path.join(root, "docs", "VERSION.md"), "utf8");
   const notes = path.join(root, "docs", "releases", `${tag}.md`);
   if (!changelog.includes(`## [${tag}]`)) {
     throw new Error(`CHANGELOG.md is missing ## [${tag}].`);
   }
-  if (!versionDocument.includes(`Current version: \`${version}\`.`)) {
-    throw new Error(`docs/VERSION.md does not declare ${version} as current.`);
-  }
-  if (!fs.existsSync(notes)) {
-    throw new Error(`Missing release notes docs/releases/${tag}.md.`);
+  if (!fs.existsSync(notes) || !fs.readFileSync(notes, "utf8").trim()) {
+    throw new Error(`Missing release description docs/releases/${tag}.md.`);
   }
 }
 

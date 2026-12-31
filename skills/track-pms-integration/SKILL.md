@@ -97,7 +97,7 @@ The work is done when each statement about Track has a source, open questions ar
 
 ## Always
 
-- Never open or print a file that holds keys. Let a program read it.
+- Never open or print a file, variable or secret store entry that holds keys. Let a program read it.
 - Never put keys, card numbers, reservation UUIDs or guest details in code, logs, reports or replies. If someone pastes a key, tell them to replace it.
 - Label each statement as tested, documented or assumed.
 - Say when a feature needs a Server key, because the property manager must agree to that access.

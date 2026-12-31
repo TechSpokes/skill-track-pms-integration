@@ -2,11 +2,20 @@
 
 Use this to let an AI tool call Track's public sandbox. The tool uses a connection to Track's documentation server that also holds a sandbox key.
 
-Checked on 2026-12-31. The setup in the Claude app returned sandbox data with a Channel key and with a Server key. The Codex and Claude Code setups were tested with a local server and invented keys, not with Track.
+Checked on 2026-12-31. The setup in the Claude app returned sandbox data with a Channel key and with a Server key. The Codex and Claude Code setups were tested on Linux with a local server and invented keys, not with Track. The macOS and Windows commands were not run.
+
+## Find the current sandbox address
+
+Track can change its sandbox, so read the current address before each setup:
+
+1. Call `get-server-variables` for `Channel API` on the plain documentation connection.
+2. Use the default of `customerDomain`. It replaces `SANDBOX_ADDRESS` below.
+
+On 2026-12-31 it was `https://api-integration-example.tracksandbox.io`. If the server cannot be read, ask the developer to look it up on [Track's page about its address](https://developer.trackhs.com/docs/using-the-api-docs-with-your-track-domain).
 
 ## What it covers
 
-The sandbox address is `https://api-integration-example.tracksandbox.io`. In a test, the documentation server refused the address of a live account. For any other account, use [live-calls.md](live-calls.md).
+In a test, the documentation server refused the address of a live account. For any other account, use [live-calls.md](live-calls.md).
 
 Other developers may use the same sandbox. Use invented guests only.
 
@@ -21,19 +30,21 @@ The key and the answers pass through the documentation server. Never store the k
 
 Ask Track for a key to its sandbox. Keys for a property manager's own account come from that manager; see [keys.md](keys.md).
 
-Set up one connection per key, so that the name shows which key is used. Most projects can start with one.
+Set up one connection per key, so that the name shows which key is used. Most projects can start with one. The examples use the Channel key. For a Server key, replace `channel` with `server` in every name.
 
 The value to store is `Basic`, a space, and the Base64 form of `key:secret`. Base64 is not encryption, so protect the value like the key.
 
-The developer creates it outside the conversation, for example with PHP:
+## Claude app
+
+The Claude app stores the value itself. The developer creates it outside the conversation, for example in a macOS or Linux terminal:
 
 ```bash
-php -r 'echo "Basic " . base64_encode(trim(readline("Key: ")) . ":" . trim(readline("Secret: "))), PHP_EOL;'
+{
+  printf 'Key: '; read -r K; printf 'Secret: '; read -rs S; echo
+  echo "Basic $(printf '%s:%s' "$K" "$S" | base64 | tr -d '\n')"
+  unset K S
+}
 ```
-
-Never ask the developer to paste a key, a secret or this value into the conversation.
-
-## Claude app
 
 On a Team or Enterprise plan, an Owner adds the connector in the organization settings. Everyone who uses the connector then shares its key.
 
@@ -49,47 +60,108 @@ On a Team or Enterprise plan, an Owner adds the connector in the organization se
 | Key | Connector address |
 | --- | --- |
 | Channel | `https://developer.trackhs.com/mcp?server=0` |
-| Server | `https://developer.trackhs.com/mcp?server=0&server_variables=customerDomain=https://api-integration-example.tracksandbox.io` |
+| Server | `https://developer.trackhs.com/mcp?server=0&server_variables=customerDomain=SANDBOX_ADDRESS` |
 
-Both addresses reach the same sandbox. They differ because Claude accepts each address only once, and the plugin already uses the plain one.
+Both reach the same sandbox. They differ because Claude accepts each address only once, and the plugin already uses the plain one.
 
-To change a key later, remove the connector and add it again. Then check the setting for `execute-request` again. See [Claude's guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+To change a key or the sandbox address later, remove the connector and add it again. Then check the setting for `execute-request` again. See [Claude's guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+
+## Codex and Claude Code: store the key
+
+Keep the value in the system's secret store, not in a `.env` or settings file. The developer runs these commands in their own terminal.
+
+| System | Where the value is kept |
+| --- | --- |
+| macOS | Keychain |
+| Linux desktop | Secret Service, through `secret-tool` |
+| Windows | User environment variable |
+
+### macOS
+
+```bash
+{
+  printf 'Key: '; read -r K; printf 'Secret: '; read -rs S; echo
+  security add-generic-password -U -a "$USER" -s track-sandbox-channel \
+    -w "Basic $(printf '%s:%s' "$K" "$S" | base64 | tr -d '\n')"
+  unset K S
+}
+```
+
+### Linux
+
+```bash
+{
+  printf 'Key: '; read -r K; printf 'Secret: '; read -rs S; echo
+  printf 'Basic %s' "$(printf '%s:%s' "$K" "$S" | base64 | tr -d '\n')" \
+    | secret-tool store --label='Track sandbox channel' service track-sandbox-channel
+  unset K S
+}
+```
+
+A computer without a secret store can use an environment variable, as on Windows.
+
+### Windows
+
+```powershell
+$k = Read-Host 'Key'; $s = Read-Host 'Secret'
+$v = 'Basic ' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes("${k}:${s}"))
+[Environment]::SetEnvironmentVariable('TRACK_SANDBOX_CHANNEL_AUTH', $v, 'User')
+Remove-Variable k, s, v
+```
+
+Restart the tool afterwards, because a running program does not see a new variable.
 
 ## Codex
 
-The desktop app, the command line and the IDE extension share these files.
-
-1. Add the connection to `~/.codex/config.toml`:
+The desktop app, the command line and the IDE extension share `~/.codex/config.toml`. On macOS, add:
 
 ```toml
 [mcp_servers.track-sandbox-channel]
 url = "https://developer.trackhs.com/mcp"
-env_http_headers = { "Authorization" = "TRACK_SANDBOX_CHANNEL_AUTH" }
+http_headers_helper = '''printf '{"Authorization":"%s"}' "$(security find-generic-password -s track-sandbox-channel -w)"'''
 
 [mcp_servers.track-sandbox-channel.tools.execute-request]
 approval_mode = "prompt"
 ```
 
-2. Add the value to `~/.codex/.env`:
+On Linux, use this helper line. Codex does not pass on the address of the secret store, so the command sets it:
 
-```text
-TRACK_SANDBOX_CHANNEL_AUTH="Basic YOUR_VALUE"
+```toml
+http_headers_helper = '''printf '{"Authorization":"%s"}' "$(DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/bus secret-tool lookup service track-sandbox-channel)"'''
 ```
 
-3. Restart Codex.
+On Windows, or with an environment variable, use this line instead:
 
-For a Server key, repeat both blocks with `track-sandbox-server` and `TRACK_SANDBOX_SERVER_AUTH`. See [Codex's guide](https://learn.chatgpt.com/docs/extend/mcp).
+```toml
+env_http_headers = { "Authorization" = "TRACK_SANDBOX_CHANNEL_AUTH" }
+```
+
+Restart Codex. See [Codex's guide](https://learn.chatgpt.com/docs/extend/mcp).
 
 ## Claude Code
 
-1. Store the value in the environment variable `TRACK_SANDBOX_CHANNEL_AUTH`.
-2. Add the connection. The single quotes keep the value out of the settings file:
+On macOS, add the connection with a helper that reads the Keychain:
+
+```bash
+claude mcp add-json track-sandbox-channel --scope user "$(cat <<'JSON'
+{
+  "type": "http",
+  "url": "https://developer.trackhs.com/mcp?server=0",
+  "headersHelper": "printf '{\"Authorization\":\"%s\"}' \"$(security find-generic-password -s track-sandbox-channel -w)\""
+}
+JSON
+)"
+```
+
+On Linux, replace the `security` command with `secret-tool lookup service track-sandbox-channel`.
+
+On Windows, or with an environment variable, use this command. The single quotes keep the value out of the settings file:
 
 ```bash
 claude mcp add track-sandbox-channel --scope user --transport http 'https://developer.trackhs.com/mcp?server=0' --header 'Authorization: ${TRACK_SANDBOX_CHANNEL_AUTH}'
 ```
 
-3. Add the approval rule to `~/.claude/settings.json`:
+Then add the approval rule to `~/.claude/settings.json`:
 
 ```json
 {
@@ -102,13 +174,11 @@ claude mcp add track-sandbox-channel --scope user --transport http 'https://deve
 }
 ```
 
-For a Server key, repeat steps 1 and 2 with `track-sandbox-server` and `TRACK_SANDBOX_SERVER_AUTH`.
+## Rules for the agent
 
-## Keep the approval on
-
-`execute-request` can read, create, change and delete, and the tool settings cannot tell these apart. Recommend that it asks before every call. The choice stays with the developer.
-
-In Codex and Claude Code, commands that the agent runs may be able to read the stored value. Never open `~/.codex/.env`, and never list the environment variables.
+- Recommend that `execute-request` asks before every call. It can read, create, change and delete, and the tool settings cannot tell these apart. The choice stays with the developer.
+- Never ask the developer to paste a key, a secret or the stored value into the conversation.
+- Never run the commands that read the value, and never list the environment variables. Commands that the agent runs may be able to reach both.
 
 ## Check that it works
 
@@ -120,6 +190,6 @@ In Codex and Claude Code, commands that the agent runs may be able to read the s
 | A unit is returned | The connection works |
 | `401` | The key is wrong or did not arrive |
 | `403` | The key type may not make this call |
-| "does not start with a server URL" | The address is not the sandbox |
+| "does not start with a server URL" | Not the current sandbox address |
 
 On `401`, ask the developer to check the stored value and the "Send as" option. Do not ask for the key.

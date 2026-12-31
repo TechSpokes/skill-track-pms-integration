@@ -6,7 +6,9 @@ These apply to every area. Checked against the live documentation on 2026-12-31 
 
 The base address is `https://{customer}.trackhs.com/api`. Authentication is HTTP Basic, with the key as user name and the secret as password, or HMAC. Each property manager has a separate domain, keys and IDs, so store every ID together with its account.
 
-Sandbox accounts use addresses that end in `tracksandbox.io`. Track's certification guide names `https://api-integration-example.tracksandbox.io`. Make the address a setting, so that tests never reach a live account by mistake. See [live-calls.md](live-calls.md).
+Sandbox accounts use addresses that end in `tracksandbox.io`. The ending alone proves nothing: in one case from December 2026, such an address led to a property manager's live account. Confirm the address with the manager before a test.
+
+[test-environment.md](test-environment.md) shows how to find the current address of Track's public sandbox. Make the address a setting, so that tests never reach a live account by mistake.
 
 The API version is in the path. V1 and V2 of the same resource can use different field names.
 
