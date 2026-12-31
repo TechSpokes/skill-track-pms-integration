@@ -1,6 +1,7 @@
 ---
 name: track-pms-integration
 description: Understand, use and build any application on the Track PMS (TrackHS) API. Covers keys, properties, rates, reservations, guests and CRM, messaging, owners, housekeeping, maintenance, accounting, sync, safe writes, errors, Track's documentation connector (MCP) and recent API changes. Use for any question or code that involves Track, for reviews and certification, and before details of the development are sent to anyone outside, such as in support requests or test calls.
+license: MIT
 ---
 
 # Track PMS integration
