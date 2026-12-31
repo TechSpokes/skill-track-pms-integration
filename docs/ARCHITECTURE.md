@@ -41,6 +41,7 @@
 - skills/track-pms-integration/references/safe-writes.md
 - skills/track-pms-integration/references/sources.md
 - skills/track-pms-integration/references/sync.md
+- skills/track-pms-integration/references/test-environment.md
 - skills/track-pms-integration/references/troubleshooting.md
 <!-- canonical-runtime-map:end -->
 

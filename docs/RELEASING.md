@@ -10,13 +10,16 @@
 ## Prepare a release
 
 1. Set the version in `package.json` and both `packaging/*/.*-plugin/plugin.json` files.
-2. Add a `## [vX.Y.Z]` section to `CHANGELOG.md` and the file `docs/releases/vX.Y.Z.md`.
-3. Run `npm run marketplace:sync`.
-4. Update the check dates in the skill if the facts were checked again.
-5. Run `npm run release:preflight -- vX.Y.Z`, then merge through a pull request.
-6. Create an annotated tag `vX.Y.Z` on the merged commit of `main` and push it.
+2. Add a `## [vX.Y.Z]` section to `CHANGELOG.md`.
+3. Write the release description in `docs/releases/vX.Y.Z.md`. The pipeline copies this file into the GitHub release.
+4. Run `npm run marketplace:sync`.
+5. Update the check dates in the skill if the facts were checked again.
+6. Run `npm run release:preflight -- vX.Y.Z`, then merge through a pull request. It needs a GitHub CLI version with `gh skill`.
+7. Create an annotated tag `vX.Y.Z` on the merged commit of `main` and push it.
 
 The pushed tag starts the draft workflow. It builds the ZIP files and `SHA256SUMS`, tests the installation, records the origin of the files, creates a draft release and attaches everything. It then downloads the attached files and compares them. The release becomes immutable when a maintainer publishes it.
+
+To change the description, edit the Markdown file before the tag is pushed. The tag fixes its text, and the workflow stops if an existing draft says something else.
 
 Make the repository public before the first tag. GitHub signs the origin of files from private repositories only on Enterprise plans, so the workflow can fail earlier.
 

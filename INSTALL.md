@@ -9,7 +9,7 @@ For the ZIP files, use the [latest release](https://github.com/TechSpokes/skill-
 1. Download `track-pms-integration-claude-plugin-vX.Y.Z.zip`.
 2. In Customize, open Plugins, choose Add, then Upload plugin.
 3. To use the documentation server in chat, connect it on the plugin's Connectors tab.
-4. In the connector's tool settings, choose whether `execute-request` may run, must ask or is blocked. It sends real API requests.
+4. In the connector's tool settings, set `execute-request` to ask every time. It sends real API requests.
 
 A plugin on your Claude account also appears in Claude Code at the next start.
 
@@ -100,6 +100,10 @@ gh skill update track-pms-integration --dry-run
 ```
 
 If the source is right and you have no local changes to keep, run the same command without `--dry-run`.
+
+## Sandbox access
+
+To let your tool call Track's public sandbox, add a separate connection with your sandbox key. Follow [Set up a test environment](skills/track-pms-integration/references/test-environment.md) for the Claude app, Codex and Claude Code.
 
 ## Remove
 
