@@ -34,3 +34,6 @@ jobs:
 
       - name: Package smoke test
         run: npm run package -- v0.0.0 # placeholder tag; not a real release version
+
+      - name: Test the archives with an independent tool
+        run: for file in dist/assets/*.zip; do unzip -tq "$file"; done

@@ -88,6 +88,9 @@ jobs:
       - name: Verify packaged assets
         run: npm run release:verify-assets -- ${{ steps.meta.outputs.tag }}
 
+      - name: Test the archives with an independent tool
+        run: for file in dist/assets/*.zip; do unzip -tq "$file"; done
+
       - name: Resolve canonical skill
         id: skill
         shell: bash
