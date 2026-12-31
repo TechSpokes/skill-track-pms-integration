@@ -61,7 +61,7 @@ Ask for something real:
 
 The two plugins also connect your tool to Track's public documentation server, `https://developer.trackhs.com/mcp`. Your AI tool can then read the current guides and API definitions. This needs no key.
 
-Most of its tools only read documentation. One, `execute-request`, sends real API requests together with your key, which then becomes part of the conversation and passes through that server. It is handy for a sandbox. The plugins neither block nor approve it: your own tool settings decide. The skill tells the AI to ask you before each request and recommends a safer way for live accounts.
+Most of its tools only read documentation. One, `execute-request`, sends real API requests, and your key passes through that server. It is handy for a sandbox. You can store the key in your tool's connection settings, so that it stays out of the conversation. The plugins neither block nor approve it: your own tool settings decide. The skill tells the AI to ask you before each request and recommends a safer way for live accounts.
 
 The skill alone does not connect to anything.
 

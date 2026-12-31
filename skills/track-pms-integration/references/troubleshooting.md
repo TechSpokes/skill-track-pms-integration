@@ -20,6 +20,17 @@ Track's error bodies usually contain `type`, `title`, `status` and `detail`, and
 | `422` | A field is missing or not valid | Read the code in the body |
 | `200` with an empty list | Nothing matches, or the key cannot see it | Check filters and channel settings |
 
+## One account works, another does not
+
+When the same code works for one property manager and fails for another, compare the accounts before you look for a bug or write to Track:
+
+1. Check that both keys are of the same type.
+2. Ask both managers for their channel's API settings, without keys. [keys.md](keys.md) lists them.
+3. Compare the reservation mode, the guarantee policy and the settings of the unit.
+4. Send the same request to both accounts and compare the response bodies.
+
+Do not name one manager to the other.
+
 ## Codes on booking
 
 | Code | Meaning | Who |
