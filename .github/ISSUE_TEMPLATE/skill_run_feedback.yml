@@ -1,0 +1,25 @@
+name: Skill feedback
+description: Share one factual observation from using the skill
+title: "[Feedback]: "
+labels:
+  - feedback
+body:
+  - type: textarea
+    id: observation
+    attributes:
+      label: What happened?
+      description: One observation is enough. Describe what the skill did, missed or made difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Optional context
+      description: Add the intended result, tool or version when it is useful and safe to publish.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public disclosure check
+      options:
+        - label: I reviewed this exact report and removed credentials, private identities, local paths, and guest or client details.
+          required: true

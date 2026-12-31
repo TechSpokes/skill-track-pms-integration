@@ -1,0 +1,9 @@
+labels: ["showcase"]
+body:
+  - type: textarea
+    id: project
+    attributes:
+      label: What did you build, and how did the skill help?
+      description: Share only what you and your client agree to publish.
+    validations:
+      required: true

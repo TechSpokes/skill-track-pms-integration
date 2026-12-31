@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "trackhs": {
+      "type": "http",
+      "url": "https://developer.trackhs.com/mcp",
+      "enabled_tools": [
+        "list-specs",
+        "list-endpoints",
+        "get-endpoint",
+        "get-server-variables",
+        "fetch",
+        "search",
+        "search-endpoints"
+      ]
+    }
+  }
+}

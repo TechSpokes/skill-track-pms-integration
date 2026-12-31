@@ -1,0 +1,22 @@
+name: Suggestion
+description: Suggest a topic or an improvement
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe it in general terms. Leave out private plans and client names.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should the skill add or change?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to Track documentation, if there is one

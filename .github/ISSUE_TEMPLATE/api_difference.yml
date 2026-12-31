@@ -1,0 +1,49 @@
+name: Track behaves differently
+description: The API does something else than the skill says
+title: "[API]: "
+labels:
+  - bug
+body:
+  - type: input
+    id: call
+    attributes:
+      label: Method and path
+      placeholder: GET /v2/pms/...
+    validations:
+      required: true
+  - type: dropdown
+    id: key
+    attributes:
+      label: Key type
+      options:
+        - Channel
+        - Server
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: skill
+    attributes:
+      label: What the skill says
+      description: Name the file if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: Status, error text and the shape of the response are usually enough.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Date and environment
+      placeholder: 2027-01-15, sandbox
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public disclosure check
+      options:
+        - label: I removed keys, reservation UUIDs, guest details, client names and account addresses, and I may share this.
+          required: true

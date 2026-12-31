@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions
+    url: https://github.com/TechSpokes/skill-track-pms-integration/discussions
+    about: Ask how to use the skill or discuss an idea.
+  - name: Security problem
+    url: https://github.com/TechSpokes/skill-track-pms-integration/security/advisories/new
+    about: Report exposed keys or other sensitive problems privately.
+  - name: Work with TechSpokes
+    url: https://www.techspokes.com/contact/
+    about: Consulting, development and partnerships.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Track PMS Integration"
+  short_description: "Build, review and troubleshoot Track API integrations"
+  default_prompt: "Use $track-pms-integration to help with this Track API task."
