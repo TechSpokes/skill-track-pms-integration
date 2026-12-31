@@ -95,6 +95,8 @@ We do not sell a property management system, and we cannot create Track keys. Th
 
 Write to [contact@techspokes.com](mailto:contact@techspokes.com) or use the [contact page](https://www.techspokes.com/contact/). Tell us what you want to build, who will use it and what already exists. Please do not send keys or guest data.
 
+If the skill saves you time, you can [sponsor TechSpokes on GitHub](https://github.com/sponsors/TechSpokes). It helps us keep it up to date.
+
 More about us: [TechSpokes](https://www.techspokes.com/), [partnerships](https://www.techspokes.com/partnerships/), [booking engine](https://www.techspokes.com/booking-engine/).
 
 ## Corrections

@@ -14,9 +14,9 @@
 3. Run `npm run marketplace:sync`.
 4. Update the check dates in the skill if the facts were checked again.
 5. Run `npm run release:preflight -- vX.Y.Z`, then merge through a pull request.
-6. Push the tag `vX.Y.Z` from `main`.
+6. On GitHub, open Actions, then Draft Release, and select Run workflow on `main`. Enter `vX.Y.Z`.
 
-The tag starts the draft workflow. It builds the ZIP files and `SHA256SUMS`, tests the installation, records the origin of the files and creates a draft release.
+The workflow validates `main` and creates the annotated tag. Pushing an annotated tag by hand starts it too. It then builds the ZIP files and `SHA256SUMS`, tests the installation, records the origin of the files and creates a draft release.
 
 Make the repository public before the first tag. GitHub signs the origin of files from private repositories only on Enterprise plans, so the workflow can fail earlier.
 
