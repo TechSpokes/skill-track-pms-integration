@@ -9,7 +9,7 @@
     {
       "name": "track-pms-integration",
       "displayName": "Track PMS Integration",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Understand, use and build applications on the Track PMS (TrackHS) API: keys, bookings, sync, owners, operations, accounting, reviews of existing integrations and recent API changes.",
       "author": {
         "name": "TechSpokes",

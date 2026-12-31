@@ -194,6 +194,17 @@
         "needless refusal",
         "wrong account"
       ]
+    },
+    {
+      "id": "behavior.one-account-fails",
+      "kind": "scenario",
+      "fixture": "behavior-scenarios.md",
+      "heading": "One Account Fails",
+      "segment": "workflow",
+      "baseline_risks": [
+        "needless support request",
+        "private disclosure"
+      ]
     }
   ]
 }

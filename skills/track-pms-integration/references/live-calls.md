@@ -55,7 +55,7 @@ Some tools can add a key after the request has left the AI's reach. The AI then 
 - Claude Code cloud environments have [network secrets](https://claude.com/changelog/network-secrets-for-claude-code). The developer stores the key there and lists the Track account address as its host.
 - In other setups, a proxy that the developer runs can do the same. See Anthropic's [secure deployment guide](https://code.claude.com/docs/en/agent-sdk/secure-deployment).
 
-This fits requests that go straight to the Track account, such as `curl`. It does not fit `execute-request`, because there the documentation server calls Track and the key must be in the request. Neither setup was tested with Track, so check first that it supports Basic authentication.
+This fits requests that go straight to the Track account, such as `curl`. It does not fit `execute-request`, because there the documentation server calls Track. For that tool, see [connector.md](connector.md). Neither setup was tested with Track, so check first that it supports Basic authentication.
 
 ## If a key was exposed
 

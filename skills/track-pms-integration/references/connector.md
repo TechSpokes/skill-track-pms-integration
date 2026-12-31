@@ -52,16 +52,53 @@ Most tools only read documentation. One of them, `execute-request`, sends real A
 
 Before you use it, tell the developer once what is special about it:
 
-- The key must be written into the request, so it becomes part of the conversation.
 - The request, the key and the data pass through the documentation server.
+- The key should be stored in the connection settings, as shown below. If the agent writes it into the request instead, it becomes part of the conversation.
 - The address decides which account is reached. Nothing in the tool separates a sandbox from a live account.
 
 Then follow these rules:
 
 1. Ask before each request. Show the method, address and body, without the key.
 2. Check that the address is the sandbox. Use a sandbox key and invented guests.
-3. For a live account, recommend the method in [live-calls.md](live-calls.md), which keeps the key out of the conversation. If the developer still chooses this tool, get a clear yes for that exact request.
-4. Never repeat the key in a reply, file or log.
+3. Do not add an `Authorization` header to the request. If Track answers `401`, ask the developer to check the connection settings, never to send the key.
+4. For a live account, recommend the method in [live-calls.md](live-calls.md), which sends the key straight to Track. If the developer still chooses this tool, get a clear yes for that exact request.
+5. Never repeat the key in a reply, file or log.
+
+### Store the key in the connection
+
+Track's documentation server appears to be a ReadMe service. According to [ReadMe](https://docs.readme.com/main/docs/your-projects-mcp-server), `execute-request` passes on the headers from the connection settings. On 2026-12-31, Claude Code and Codex sent such a header to a local test server. Whether Track accepts it this way has not been tested.
+
+Tell the developer before they set it up:
+
+- Use a sandbox key only. The header goes to the documentation server with every request, even when the agent only reads a page.
+- Everyone who uses the same connection uses the same key.
+- The key does not choose the account. Each request still needs the right address.
+
+The header value is `Basic`, a space, and the Base64 form of `key:secret`. Base64 is not encryption, so protect the value like the key. The developer creates it outside the conversation, for example with PHP:
+
+```bash
+php -r 'echo base64_encode(trim(readline("Key: ")) . ":" . trim(readline("Secret: "))), PHP_EOL;'
+```
+
+In Claude Code, store the result in the environment variable `TRACK_BASIC_AUTH`, then add the server. The single quotes keep the value itself out of the settings file:
+
+```bash
+claude mcp add trackhs --scope user --transport http https://developer.trackhs.com/mcp --header 'Authorization: Basic ${TRACK_BASIC_AUTH}'
+```
+
+In Codex, store the full header value, including `Basic`, in `TRACK_AUTH_HEADER` and add this to `config.toml`:
+
+```toml
+[mcp_servers.trackhs]
+url = "https://developer.trackhs.com/mcp"
+env_http_headers = { "Authorization" = "TRACK_AUTH_HEADER" }
+```
+
+These entries replace the connection of a plugin that was installed by command.
+
+The variable keeps the key out of the settings file, but commands that the agent runs can still read it. Never print it, and never list all environment variables.
+
+The Claude app can store a header only where the section "Request headers" appears when adding a custom connector. That option is in beta and not available to every organization. Without it, use [live-calls.md](live-calls.md).
 
 ### Let the tool ask or block
 

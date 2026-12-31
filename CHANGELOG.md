@@ -4,6 +4,13 @@
 
 No unreleased changes.
 
+## [v1.0.1]
+
+- Correct how `execute-request` receives the key. It can be stored in the connection settings and does not have to be written into the request.
+- Add the setup for Claude Code and Codex, and the limits of the Claude app.
+- Suggest comparing two accounts when the same code works for one and fails for another.
+- Pin the GitHub Actions of the release process to exact versions.
+
 ## [v1.0.0]
 
 - Add the first public version of the Track PMS Integration skill, based on Track's documentation, changelog up to v1.19 and API definitions read on 2026-12-31.
