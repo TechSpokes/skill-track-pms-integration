@@ -550,7 +550,7 @@ function validateDocumentationServer() {
       continue;
     }
     const plugin = JSON.parse(readText("packaging/claude-plugin/.claude-plugin/plugin.json")).name;
-    const matcher = `mcp__plugin_${plugin}_${names[0]}__${blocked}`;
+    const matcher = `^mcp__(plugin_${plugin}_)?${names[0]}__${blocked}$`;
     const hook = JSON.parse(readText("packaging/claude-plugin/hooks/hooks.json")).hooks.PreToolUse?.find((item) => item.matcher === matcher);
     if (!hook?.hooks[0]?.command.includes('"permissionDecision":"deny"')) {
       fail(`The Claude plugin must deny ${matcher}.`);
