@@ -23,7 +23,7 @@ Test the block after a change in `packaging/` and after larger updates of Claude
 | 2026-12-31 | Claude Code 2.1.358 | Blocked; the control call reached the server |
 | 2026-12-31 | Codex 0.180.0 | Tool not available; the control call reached approval |
 
-Both were tested as a packaged plugin and as a marketplace installation from a local clone. An update to a newer version also worked in both tools.
+Both were tested as a packaged plugin and as a marketplace installation from a local clone. Installation from the public repository also worked in both. An update to a newer version also worked in both tools.
 
 The tests used simulated model replies. The Claude test covered both tool names: the plugin's own and `mcp__trackhs__execute-request`.
 
